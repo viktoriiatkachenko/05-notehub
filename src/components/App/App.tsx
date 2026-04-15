@@ -42,6 +42,8 @@ export default function App() {
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
+  console.log(import.meta.env.VITE_NOTEHUB_TOKEN);
+
   return (
     <div className={css.app}>
       <header className={css.toolbar}>

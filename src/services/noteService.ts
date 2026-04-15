@@ -15,14 +15,12 @@ export interface FetchNotesParams {
   page: number;
   perPage: number;
   search?: string;
+  tag?: NoteTag;
 }
 
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
-  page: number;
-  perPage: number;
-  totalItems: number;
 }
 
 export interface CreateNoteParams {
@@ -31,20 +29,20 @@ export interface CreateNoteParams {
   tag: NoteTag;
 }
 
-export interface DeleteNoteResponse {
-  id: string;
-  message?: string;
-}
-
 export const fetchNotes = async ({
   page,
   perPage,
   search,
+  tag,
 }: FetchNotesParams): Promise<FetchNotesResponse> => {
   const params: FetchNotesParams = { page, perPage };
 
   if (search?.trim()) {
     params.search = search.trim();
+  }
+
+  if (tag) {
+    params.tag = tag;
   }
 
   const response: AxiosResponse<FetchNotesResponse> =
@@ -66,9 +64,10 @@ export const createNote = async (
   return response.data;
 };
 
-export const deleteNote = async (id: string): Promise<DeleteNoteResponse> => {
-  const response: AxiosResponse<DeleteNoteResponse> =
-    await noteHubApi.delete<DeleteNoteResponse>(`/notes/${id}`);
+export const deleteNote = async (id: string): Promise<Note> => {
+  const response: AxiosResponse<Note> = await noteHubApi.delete<Note>(
+    `/notes/${id}`
+  );
 
   return response.data;
 };
